@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tu Tienda | Envíos rápidos y compra segura</title>
+  <meta name="description" content="Productos seleccionados con envío a todo el país, pago seguro y devoluciones fáciles.">
+  <style>
+    :root {
+      --primary: #1f2937;
+      --accent: #f97316;
+      --accent-dark: #ea580c;
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .nav-cta:hover { background: #000; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      background: linear-gradient(135deg, #fff7ed 0%, #ffffff 60%);
+      padding: 5rem 0 4.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffedd5;
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p.lead {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 36rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 1.7rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.1s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 20px -8px rgba(249, 115, 22, 0.6);
+    }
+
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      margin-left: 0.75rem;
+    }
+
+    .btn-outline:hover { background: var(--primary); color: #fff; }
+
+    .hero-visual {
+      aspect-ratio: 4 / 3;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 30% 30%, #fdba74 0%, transparent 45%),
+        radial-gradient(circle at 75% 70%, #fb923c 0%, transparent 40%),
+        linear-gradient(160deg, #1f2937, #374151);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ---------- Benefits strip ---------- */
+    .benefits {
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 0;
+      background: var(--bg-soft);
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .benefit strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--primary);
+    }
+
+    .benefit span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ---------- Sections ---------- */
+    section.block { padding: 4.5rem 0; }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 2.75rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-head p { color: var(--muted); }
+
+    /* ---------- Products ---------- */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.25);
+      transform: translateY(-3px);
+    }
+
+    .card-img {
+      aspect-ratio: 1 / 1;
+      background: var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      position: relative;
+    }
+
+    .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .card-body {
+      padding: 1.1rem 1.2rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-body h3 {
+      font-size: 1.02rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .card-body .desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .price-old {
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .btn-add {
+      width: 100%;
+      text-align: center;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.75rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn-add:hover { background: #000; }
+
+    /* ---------- Why us ---------- */
+    .why {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .why .section-head h2 { color: #fff; }
+    .why .section-head p { color: #cbd5e1; }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .why-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+    }
+
+    .why-item .icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .why-item h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .why-item p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- Steps ---------- */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      counter-reset: step;
+    }
+
+    .step {
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .step-num {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .step h3 { color: var(--primary); margin-bottom: 0.4rem; }
+    .step p { color: var(--muted); font-size: 0.95rem; }
+
+    /* ---------- FAQ ---------- */
+    .faq {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    details {
+      border-bottom: 1px solid var(--border);
+      padding: 1.1rem 0;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      font-size: 1.4rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      color: var(--muted);
+      margin-top: 0.75rem;
+      font-size: 0.97rem;
+    }
+
+    /* ---------- CTA band ---------- */
+    .cta-band {
+      background: linear-gradient(90deg, #f97316, #fb923c);
+      color: #fff;
+      text-align: center;
+      padding: 3.5rem 0;
+    }
+
+    .cta-band h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 0.6rem;
+    }
+
+    .cta-band p { opacity: 0.92; margin-bottom: 1.75rem; }
+
+    .btn-light {
+      background: #fff;
+      color: var(--accent-dark);
+    }
+
+    .btn-light:hover { background: #fff7ed; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 3.5rem 0 2rem;
+      font-size: 0.92rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    footer h4 {
+      color: #fff;
+      font-size: 0.95rem;
+      margin-bottom: 0.9rem;
+    }
+
+    footer ul { list-style: none; }
+    footer li { margin-bottom: 0.5rem; }
+    footer a:hover { color: #fff; }
+
+    .footer-bottom {
+      border-top: 1px solid #1e293b;
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { order: -1; }
+      .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid, .steps { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .btn-outline { margin-left: 0; margin-top: 0.75rem; display: block; text-align: center; }
+      .hero { padding: 3.5rem 0; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NOTA PARA EDITAR:
+       - Cambia "Tu Tienda" por el nombre real de la marca.
+       - Reemplaza los productos de ejemplo (sección #productos)
+         con los reales. Los precios son de ejemplo.
+       - Cambia los href="#" de los botones por la URL de cada
+         producto en Shopify (ej. https://tu-tienda.myshopify.com/products/nombre)
+       ============================================================ -->
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Tu<span>Tienda</span></a>
+      <nav class="nav-links">
+        <a href="#productos">Productos</a>
+        <a href="#por-que">Por qué nosotros</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#faq">Preguntas</a>
+      </nav>
+      <a href="#productos" class="nav-cta">Ver productos</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Envío a todo el país</span>
+          <h1>Productos seleccionados que llegan rápido a tu puerta</h1>
+          <p class="lead">
+            Encuentra artículos populares a buen precio, con pago seguro,
+            seguimiento de tu pedido y devoluciones fáciles.
+          </p>
+          <a href="#productos" class="btn btn-primary">Comprar ahora</a>
+          <a href="#por-que" class="btn btn-outline">Conócenos</a>
+        </div>
+        <div class="hero-visual" role="img" aria-label="Imagen principal de la tienda">
+          Imagen principal
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <div class="benefits">
+      <div class="container benefits-grid">
+        <div class="benefit"><strong>Envío rápido</strong><span>Despacho en 24–48 h</span></div>
+        <div class="benefit"><strong>Pago seguro</strong><span>Tarjeta y transferencia</span></div>
+        <div class="benefit"><strong>Devoluciones</strong><span>Hasta 30 días</span></div>
+        <div class="benefit"><strong>Atención</strong><span>Respuesta en el día</span></div>
+      </div>
+    </div>
+
+    <!-- PRODUCTOS -->
+    <section class="block" id="productos">
+      <div class="container">
+        <div class="section-head">
+          <h2>Lo más vendido</h2>
+          <p>Elegidos por calidad, precio y opiniones de nuestros clientes.</p>
+        </div>
+
+        <div class="products">
+
+          <!-- Producto 1 (ejemplo) -->
+          <article class="card">
+            <div class="card-img">
+              Foto del producto
+              <span class="tag">-20%</span>
+            </div>
+            <div class="card-body">
+              <h3>Producto de ejemplo 1</h3>
+              <p class="desc">Descripción corta con el beneficio principal del producto.</p>
+              <div class="price-row">
+                <span class="price">$29.990</span>
+                <span class="price-old">$37.490</span>
+              </div>
+              <a href="#" class="btn-add">Agregar al carrito</a>
+            </div>
+          </article>
+
+          <!-- Producto 2 (ejemplo) -->
+          <article class="card">
+            <div class="card-img">Foto del producto</div>
+            <div class="card-body">
+              <h3>Producto de ejemplo 2</h3>
+              <p class="desc">Descripción corta con el beneficio principal del producto.</p>
+              <div class="price-row">
+                <span class="price">$19.990</span>
+              </div>
+              <a href="#" class="btn-add">Agregar al carrito</a>
+            </div>
+          </article>
+
+          <!-- Producto 3 (ejemplo) -->
+          <article class="card">
+            <div class="card-img">
+              Foto del producto
+              <span class="tag">Nuevo</span>
+            </div>
+            <div class="card-body">
+              <h3>Producto de ejemplo 3</h3>
+              <p class="desc">Descripción corta con el beneficio principal del producto.</p>
+              <div class="price-row">
+                <span class="price">$24.990</span>
+              </div>
+              <a href="#" class="btn-add">Agregar al carrito</a>
+            </div>
+          </article>
+
+          <!-- Producto 4 (ejemplo) -->
+          <article class="card">
+            <div class="card-img">Foto del producto</div>
+            <div class="card-body">
+              <h3>Producto de ejemplo 4</h3>
+              <p class="desc">Descripción corta con el beneficio principal del producto.</p>
+              <div class="price-row">
+                <span class="price">$34.990</span>
+                <span class="price-old">$42.990</span>
+              </div>
+              <a href="#" class="btn-add">Agregar al carrito</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- POR QUÉ NOSOTROS -->
+    <section class="block why" id="por-que">
+      <div class="container">
+        <div class="section-head">
+          <h2>Por qué comprar con nosotros</h2>
+          <p>Compra tranquilo: cuidamos cada etapa de tu pedido.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why-item">
+            <div class="icon">🚚</div>
+            <h3>Despacho rápido</h3>
+            <p>Preparamos tu pedido en 24 a 48 horas hábiles y te enviamos el número de seguimiento por correo.</p>
+          </div>
+          <div class="why-item">
+            <div class="icon">🔒</div>
+            <h3>Pago 100% seguro</h3>
+            <p>Tus datos viajan cifrados. Aceptamos tarjetas de crédito, débito y transferencia.</p>
+          </div>
+          <div class="why-item">
+            <div class="icon">↩️</div>
+            <h3>Cambios y devoluciones</h3>
+            <p>¿No te convenció? Tienes 30 días para cambiarlo o devolverlo sin complicaciones.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="block" id="como-funciona">
+      <div class="container">
+        <div class="section-head">
+          <h2>Comprar es así de simple</h2>
+          <p>Tres pasos y tu pedido está en camino.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Elige tu producto</h3>
+            <p>Explora el catálogo y agrega lo que necesites al carrito.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Paga de forma segura</h3>
+            <p>Completa tus datos en el checkout con el método que prefieras.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Recíbelo en casa</h3>
+            <p>Te avisamos cuando sale el envío y sigues tu pedido en línea.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="block" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Preguntas frecuentes</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>¿Cuánto demora el envío?</summary>
+            <p>Despachamos en 24 a 48 horas hábiles. El tiempo de entrega depende de tu comuna o ciudad.</p>
+          </details>
+          <details>
+            <summary>¿Qué métodos de pago aceptan?</summary>
+            <p>Tarjetas de crédito y débito, y transferencia bancaria. Todas las transacciones son seguras.</p>
+          </details>
+          <details>
+            <summary>¿Puedo devolver un producto?</summary>
+            <p>Sí, tienes 30 días desde la entrega para solicitar cambio o devolución, siempre que el producto esté sin uso.</p>
+          </details>
+          <details>
+            <summary>¿Cómo sé cuándo llega mi pedido?</summary>
+            <p>Al despachar, te enviamos por correo electrónico el número de seguimiento para revisar el estado en tiempo real.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-band">
+      <div class="container">
+        <h2>¿Listo para tu próxima compra?</h2>
+        <p>Descubre los productos más vendidos y aprovecha las ofertas de esta semana.</p>
+        <a href="#productos" class="btn btn-light">Ver todos los productos</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="color:#fff;">Tu<span>Tienda</span></div>
+          <p style="margin-top:0.75rem; max-width:300px;">
+            Productos seleccionados con envío a todo el país y atención personalizada.
+          </p>
+        </div>
+        <div>
+          <h4>Tienda</h4>
+          <ul>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#como-funciona">Cómo comprar</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Ayuda</h4>
+          <ul>
+            <li><a href="#faq">Preguntas frecuentes</a></li>
+            <li><a href="#">Envíos</a></li>
+            <li><a href="#">Devoluciones</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Términos y condiciones</a></li>
+            <li><a href="#">Política de privacidad</a></li>
+            <li><a href="#">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © <span id="year"></span> Tu Tienda. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

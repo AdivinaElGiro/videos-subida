@@ -1,0 +1,6 @@
+RESPALDO — ANIMACIÓN v1 de Adivina el Giro (26 dic 2026)
+Motor 3D de los shorts tal como estaba hasta el short 54 (año viejo), antes de la "animación v2".
+Contiene: mentiras3d/src (Remotion + three.js: Person.tsx, Xmas.tsx, XmasS*.tsx…), package.json,
+stills.mjs, out/navidad/render2.sh y el pipeline de navidad (build.py, mix.py, shorts*.py, guion_*.json).
+Para volver a v1: descomprimir en /home/user (tar xzf motor_animacion_v1_2026-12-26.tar.gz -C /home/user),
+correr npm install en mentiras3d y seguir el flujo de siempre.

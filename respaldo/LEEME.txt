@@ -4,3 +4,8 @@ Contiene: mentiras3d/src (Remotion + three.js: Person.tsx, Xmas.tsx, XmasS*.tsx�
 stills.mjs, out/navidad/render2.sh y el pipeline de navidad (build.py, mix.py, shorts*.py, guion_*.json).
 Para volver a v1: descomprimir en /home/user (tar xzf motor_animacion_v1_2026-12-26.tar.gz -C /home/user),
 correr npm install en mentiras3d y seguir el flujo de siempre.
+
+ANIMACIÓN v2 (27 dic 2026): motor_animacion_v2_2026-12-27.tar.gz
+Mismo motor + v2 opcional por short (Story.anim = 2): poses suavizadas sin saltos, codos y rodillas,
+parpadeo y mirada naturales, boca sincronizada con el volumen de la voz, gestos al hablar, cámara en mano
+suave, render a 60 fps. Los shorts viejos (anim sin poner) se ven exactamente igual que en v1.

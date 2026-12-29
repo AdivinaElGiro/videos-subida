@@ -9,3 +9,10 @@ ANIMACIÓN v2 (27 dic 2026): motor_animacion_v2_2026-12-27.tar.gz
 Mismo motor + v2 opcional por short (Story.anim = 2): poses suavizadas sin saltos, codos y rodillas,
 parpadeo y mirada naturales, boca sincronizada con el volumen de la voz, gestos al hablar, cámara en mano
 suave, render a 60 fps. Los shorts viejos (anim sin poner) se ven exactamente igual que en v1.
+
+== Estilo de bloques actual (antes del estilo "plastilina", 2026-12-29) ==
+Archivo: respaldo/motor_estilo_bloques_2026-12-29.tar.gz
+Contiene mentiras3d/src (motor con caras 3D: ojos redondos, nariz, orejas; shader fx), package.json, stills.mjs
+y navidad/build.py, mix.py, shorts6*.py, guion_6*.json (shorts 60-69).
+Restaurar: tar xzf motor_estilo_bloques_2026-12-29.tar.gz -C /home/user  (y npm install en mentiras3d si hace falta).
+El estilo nuevo es opcional por video (Story.look = 'clay'); sin ese flag todo se ve igual que antes.
